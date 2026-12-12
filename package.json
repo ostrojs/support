@@ -1,6 +1,6 @@
 {
     "name": "@ostro/support",
-    "version": "2.0.0-alpha.4",
+    "version": "2.0.0",
     "description": "Support for OstroJS",
     "main": "function.js",
     "types": ".typed/function.d.ts",
@@ -22,7 +22,7 @@
         "lint:check": "tsc --noEmit"
     },
     "dependencies": {
-        "@ostro/contracts": "^2.0.0-alpha.6",
+        "@ostro/contracts": "^2.0.0",
         "fs-extra": "^11.4.1",
         "lodash": "^4.17.21",
         "luxon": "^3.5.0"
@@ -50,7 +50,7 @@
     },
     "homepage": "https://github.com/ostrojs/support#readme",
     "devDependencies": {
-        "@ostro/builder": "^2.0.0-alpha.5",
+        "@ostro/builder": "^2.0.0",
         "@types/jest": "^30.0.0",
         "@types/node": "^22.0.0",
         "jest": "^30.5.2",
