@@ -1,61 +1,61 @@
 {
-    "name": "@ostro/support",
-    "version": "2.0.0",
-    "description": "Support for OstroJS",
-    "main": "function.js",
-    "types": ".typed/function.d.ts",
-    "exports": {
-        ".": {
-            "types": "./.typed/function.d.ts",
-            "default": "./function.js"
-        },
-        "./*": {
-            "types": "./.typed/*.d.ts",
-            "default": "./*.js"
-        }
+  "name": "@ostro/support",
+  "version": "2.0.0",
+  "description": "Support for OstroJS",
+  "main": "function.js",
+  "types": ".typed/function.d.ts",
+  "exports": {
+    ".": {
+      "types": "./.typed/function.d.ts",
+      "default": "./function.js"
     },
-    "scripts": {
-        "build": "npm run lint:check && rm -rf build && ostro-build --prepare",
-        "prepublishOnly": "npm run build",
-        "test": "jest",
-        "clean": "rm -rf build coverage",
-        "lint:check": "tsc --noEmit"
-    },
-    "dependencies": {
-        "@ostro/contracts": "^2.0.0",
-        "fs-extra": "^11.4.1",
-        "lodash": "^4.17.21",
-        "luxon": "^3.5.0"
-    },
-    "engines": {
-        "node": ">=22.0.0"
-    },
-    "engineStrict": true,
-    "keywords": [
-        "ostro support",
-        "helper functions",
-        "nodejs helpers",
-        "ostrojs helpers",
-        "ostro",
-        "support"
-    ],
-    "author": "amar",
-    "license": "MIT",
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/ostrojs/support.git"
-    },
-    "bugs": {
-        "url": "https://github.com/ostrojs/support/issues"
-    },
-    "homepage": "https://github.com/ostrojs/support#readme",
-    "devDependencies": {
-        "@ostro/builder": "^2.0.0",
-        "@types/jest": "^30.0.0",
-        "@types/node": "^22.0.0",
-        "jest": "^30.5.2",
-        "ts-jest": "^29.4.15",
-        "ts-node": "^10.9.2",
-        "typescript": "^5.8.0"
+    "./*": {
+      "types": "./.typed/*.d.ts",
+      "default": "./*.js"
     }
+  },
+  "scripts": {
+    "build": "npm run lint:check && rm -rf build && ostro-build --prepare",
+    "prepublishOnly": "npm run build",
+    "test": "jest",
+    "clean": "rm -rf build coverage",
+    "lint:check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ostro/contracts": "^2.0.0",
+    "fs-extra": "^11.4.1",
+    "lodash": "^4.17.21",
+    "luxon": "^3.5.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "engineStrict": true,
+  "keywords": [
+    "ostro support",
+    "helper functions",
+    "nodejs helpers",
+    "ostrojs helpers",
+    "ostro",
+    "support"
+  ],
+  "author": "OstroJS Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ostrojs/support.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ostrojs/support/issues"
+  },
+  "homepage": "https://github.com/ostrojs/support#readme",
+  "devDependencies": {
+    "@ostro/builder": "^2.0.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.0.0",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.0"
+  }
 }
