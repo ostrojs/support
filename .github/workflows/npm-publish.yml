@@ -55,4 +55,12 @@ jobs:
           name: build-artifact
           path: build/
           include-hidden-files: true
-      - run: cd build && npm publish --access public --tag latest --provenance
+      - name: Determine npm dist-tag
+        id: tag
+        run: |
+          if [ "${{ github.event.release.prerelease }}" == "true" ]; then
+            echo "dist_tag=next" >> "$GITHUB_OUTPUT"
+          else
+            echo "dist_tag=latest" >> "$GITHUB_OUTPUT"
+          fi
+      - run: cd build && npm publish --access public --tag ${{ steps.tag.outputs.dist_tag }} --provenance
