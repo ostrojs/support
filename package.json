@@ -1,6 +1,6 @@
 {
   "name": "@ostro/support",
-  "version": "2.1.0-next.0",
+  "version": "2.1.0",
   "description": "Support for OstroJS",
   "main": "function.js",
   "types": ".typed/function.d.ts",
@@ -22,7 +22,7 @@
     "lint:check": "tsc --noEmit"
   },
   "dependencies": {
-    "@ostro/contracts": "^2.1.0-next.0",
+    "@ostro/contracts": "^2.1.0",
     "fs-extra": "^11.4.1",
     "lodash": "^4.17.21",
     "luxon": "^3.5.0"
