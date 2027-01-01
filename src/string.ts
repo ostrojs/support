@@ -134,3 +134,19 @@ export function pluralStudly(string: any = ''): string {
     const studlyCaseString = camelCase(string);
     return plural(studlyCaseString);
 }
+
+export function squish(string: any = ''): string {
+    return String(string).replace(/\s+/g, ' ').trim();
+}
+
+export function mask(string: any = '', character: string = '*', index: number = 0, length?: number): string {
+    const str = String(string);
+    let start = Math.trunc(index) || 0;
+    if (start < 0) {
+        // A negative index counts from the end, and stops at the start.
+        start = Math.max(str.length + start, 0);
+    }
+    start = Math.min(start, str.length);
+    const end = length === undefined ? str.length : Math.min(start + Math.max(Math.trunc(length) || 0, 0), str.length);
+    return str.slice(0, start) + character.repeat(Math.max(end - start, 0)) + str.slice(end);
+}
