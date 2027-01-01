@@ -134,3 +134,17 @@ export function pluralStudly(string: any = ''): string {
     const studlyCaseString = camelCase(string);
     return plural(studlyCaseString);
 }
+
+/** Replace a slice of a string with a repeated masking character. */
+export function mask(string: any = '', character: string = '*', index: number = 0, length?: number): string {
+    const value = String(string);
+    if (value.length === 0) return value;
+    const start = Math.max(0, index < 0 ? value.length + index : index);
+    const count = Math.max(0, Math.min(length ?? value.length - start, value.length - start));
+    return value.slice(0, start) + character.repeat(count) + value.slice(start + count);
+}
+
+/** Trim and collapse all whitespace to one space. */
+export function squish(string: any = ''): string {
+    return String(string).trim().replace(/\s+/g, ' ');
+}
