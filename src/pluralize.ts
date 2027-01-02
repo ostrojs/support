@@ -161,7 +161,27 @@ const irregulars: [string, string][] = [
     ['groove', 'grooves'],
     ['pickaxe', 'pickaxes'],
     ['passerby', 'passersby'],
-    ['canvas', 'canvases']
+    ['canvas', 'canvases'],
+    ['person', 'people'],
+    ['child', 'children'],
+    ['man', 'men'],
+    ['woman', 'women'],
+    ['mouse', 'mice'],
+    ['louse', 'lice'],
+    ['cactus', 'cacti'],
+    ['fungus', 'fungi'],
+    ['nucleus', 'nuclei'],
+    ['syllabus', 'syllabi'],
+    ['focus', 'foci'],
+    ['analysis', 'analyses'],
+    ['basis', 'bases'],
+    ['crisis', 'crises'],
+    ['thesis', 'theses'],
+    ['phenomenon', 'phenomena'],
+    ['criterion', 'criteria'],
+    ['datum', 'data'],
+    ['tomato', 'tomatoes'],
+    ['potato', 'potatoes']
 ];
 
 irregulars.forEach(function (rule) {
