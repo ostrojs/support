@@ -312,6 +312,34 @@ describe('Str (string.js)', () => {
         expect(Str.pluralStudly('user_account')).toBe('userAccounts');
     });
 
+    test('mask and squish', () => {
+        // mask: from the index to the end, and a negative index counts from the end.
+        expect(Str.mask('1234567890', '*', 0)).toBe('**********');
+        expect(Str.mask('1234567890', '*', 3)).toBe('123*******');
+        expect(Str.mask('1234567890', '*', -4)).toBe('123456****');
+        expect(Str.mask('1234567890', '*', -100)).toBe('**********');
+        expect(Str.mask('1234567890', '*', 100)).toBe('1234567890');
+
+        // mask: a length, and nothing when it is zero.
+        expect(Str.mask('1234567890', '*', 3, 4)).toBe('123****890');
+        expect(Str.mask('1234567890', '*', 3, 0)).toBe('1234567890');
+        expect(Str.mask('1234567890', '*', 3, 100)).toBe('123*******');
+        expect(Str.mask('1234567890', '#', -4, 2)).toBe('123456##90');
+        expect(Str.mask('taylor@example.com', '*', 3, 6)).toBe('tay******ample.com');
+
+        // mask: an empty string, no argument, or an empty character.
+        expect(Str.mask('')).toBe('');
+        expect(Str.mask()).toBe('');
+        expect(Str.mask('secret', '', 0)).toBe('');
+
+        // squish: trim, and collapse every kind of whitespace.
+        expect(Str.squish('  laravel   php\tframework\n\nrocks  ')).toBe('laravel php framework rocks');
+        expect(Str.squish('one')).toBe('one');
+        expect(Str.squish('   ')).toBe('');
+        expect(Str.squish('')).toBe('');
+        expect(Str.squish()).toBe('');
+    });
+
     test('base_path supports standard relative paths and ~/ alias', () => {
         const path = require('path');
         const standard = base_path('app/models/user');
