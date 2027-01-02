@@ -160,6 +160,36 @@ describe('string: plural and singular', () => {
     test('singular gives the singular of a regular plural', () => {
         expect(singular('cats')).toBe('cat');
         expect(singular('categories')).toBe('category');
+        expect(plural('person')).toBe('people');
+        expect(singular('people')).toBe('person');
+        expect(plural('child')).toBe('children');
+        expect(singular('children')).toBe('child');
+        expect(plural('man')).toBe('men');
+        expect(singular('men')).toBe('man');
+        expect(plural('woman')).toBe('women');
+        expect(singular('women')).toBe('woman');
+        expect(plural('mouse')).toBe('mice');
+        expect(singular('mice')).toBe('mouse');
+        expect(plural('cactus')).toBe('cacti');
+        expect(singular('cacti')).toBe('cactus');
+        expect(plural('fungus')).toBe('fungi');
+        expect(singular('fungi')).toBe('fungus');
+        expect(plural('analysis')).toBe('analyses');
+        expect(singular('analyses')).toBe('analysis');
+        expect(plural('basis')).toBe('bases');
+        expect(singular('bases')).toBe('basis');
+        expect(plural('crisis')).toBe('crises');
+        expect(singular('crises')).toBe('crisis');
+        expect(plural('phenomenon')).toBe('phenomena');
+        expect(singular('phenomena')).toBe('phenomenon');
+        expect(plural('criterion')).toBe('criteria');
+        expect(singular('criteria')).toBe('criterion');
+        expect(plural('datum')).toBe('data');
+        expect(singular('data')).toBe('datum');
+        expect(plural('tomato')).toBe('tomatoes');
+        expect(singular('tomatoes')).toBe('tomato');
+        expect(plural('potato')).toBe('potatoes');
+        expect(singular('potatoes')).toBe('potato');
     });
 
     test('startCase and the small helpers handle an empty string', () => {
