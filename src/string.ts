@@ -71,21 +71,19 @@ export const words = (...arg: any[]): string[] => lodash.words(...arg);
 
 export const replace = (string: string, pattern: string | RegExp, replacement: string | ((...args: any[]) => string)): string => lodash.replace(string, pattern, replacement);
 
+function escapePattern(pattern: string | RegExp): string | RegExp {
+    return typeof pattern === 'string' ? pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : pattern;
+}
+
 export function replaceFirst(string: any = '', pattern: string | RegExp = '', replacement: any = ''): string {
-    const pStr = typeof pattern === 'string' ? pattern.replace(/\\/ig, '\\\\') : pattern;
-    return replace(string, new RegExp(pStr), replacement);
+    return replace(string, new RegExp(escapePattern(pattern)), replacement);
 }
 
 export function replaceAll(string: any = '', pattern: (string | RegExp)[] | string | RegExp = '', replacement: any = ''): string {
     let str = String(string);
-    if (Array.isArray(pattern)) {
-        for (let i = 0; i < pattern.length; i++) {
-            const itemStr = typeof pattern[i] === 'string' ? (pattern[i] as string).replace(/\\/ig, '\\\\') : pattern[i];
-            str = replace(str, new RegExp(itemStr, 'ig'), replacement);
-        }
-    } else {
-        const pStr = typeof pattern === 'string' ? pattern.replace(/\\/ig, '\\\\') : pattern;
-        str = replace(str, new RegExp(pStr, 'ig'), replacement);
+    const patterns = Array.isArray(pattern) ? pattern : [pattern];
+    for (const item of patterns) {
+        str = replace(str, new RegExp(escapePattern(item), 'ig'), replacement);
     }
     return str;
 }

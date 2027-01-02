@@ -174,3 +174,35 @@ describe('string: plural and singular', () => {
         expect(finish('a', '.txt')).toBe('a.txt');
     });
 });
+
+describe('string: replaceFirst and replaceAll escape RegExp metacharacters', () => {
+    test('replaceFirst treats string patterns with metacharacters literally', () => {
+        expect(replaceFirst('a.b.c', '.', '-')).toBe('a-b.c');
+        expect(replaceFirst('1+1=2+2', '+', '-')).toBe('1-1=2+2');
+        expect(replaceFirst('why?how?', '?', '!')).toBe('why!how?');
+        expect(replaceFirst('(a)(b)', '(a)', '[x]')).toBe('[x](b)');
+        expect(replaceFirst('[a][b]', '[a]', 'x')).toBe('x[b]');
+        expect(replaceFirst('cost $5 and $5', '$5', '$10')).toBe('cost $10 and $5');
+        expect(replaceFirst('a*b^c{1}|d\\e', '*b^c{1}|d\\e', 'Z')).toBe('aZ');
+    });
+
+    test('replaceFirst leaves RegExp patterns untouched', () => {
+        expect(replaceFirst('a.b.c', /./, '-')).toBe('-.b.c');
+        expect(replaceFirst('foo bar foo', /FOO/i, 'baz')).toBe('baz bar foo');
+    });
+
+    test('replaceAll treats string patterns and arrays with metacharacters literally', () => {
+        expect(replaceAll('a.b.c', '.', '-')).toBe('a-b-c');
+        expect(replaceAll('a+b+c', '+', '-')).toBe('a-b-c');
+        expect(replaceAll('a?b?c', '?', '!')).toBe('a!b!c');
+        expect(replaceAll('(x) and (x)', '(x)', 'y')).toBe('y and y');
+        expect(replaceAll('[0] and [0]', '[0]', '[1]')).toBe('[1] and [1]');
+        expect(replaceAll('$5 + $5', '$5', '$9')).toBe('$9 + $9');
+        expect(replaceAll('a.b+c?d[0](e)$', ['.', '+', '?', '[0]', '(e)', '$'], '-')).toBe('a-b-c-d---');
+    });
+
+    test('replaceAll leaves RegExp patterns untouched', () => {
+        expect(replaceAll('a.b.c', /./g, '-')).toBe('-----');
+        expect(replaceAll('a1b2c', [/\d/], '#')).toBe('a#b#c');
+    });
+});
